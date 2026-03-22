@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Midnight Surprise for Shivangi</title>
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #ffb3c1;
+            --bg-pink: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-pink);
+            font-family: 'Georgia', serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            color: var(--primary-pink);
+            font-size: 20px;
+            user-select: none;
+            animation: float 5s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Locked Screen */
+        #lock-screen {
+            z-index: 10;
+        }
+
+        .countdown-text {
+            color: var(--primary-pink);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* Birthday Card Container */
+        #birthday-card {
+            display: none;
+            width: 90%;
+            max-width: 400px;
+            background: white;
+            padding: 40px 25px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            position: relative;
+            z-index: 5;
+        }
+
+        .page { display: none; animation: fadeIn 1s ease; }
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 { color: var(--primary-pink); font-size: 2.2rem; margin-bottom: 10px; }
+        p { color: #4a4a4a; line-height: 1.7; font-size: 1.1rem; font-style: italic; }
+
+        .btn {
+            background: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn:hover { background: #ff758c; transform: translateY(-2px); }
+
+        .sparkle { color: #ffd700; }
+    </style>
+</head>
+<body>
+
+    <div id="lock-screen">
+        <h2 style="color: var(--primary-pink);">A secret awaits you...</h2>
+        <div class="countdown-text" id="timer">Loading...</div>
+    </div>
+
+    <div id="birthday-card">
+        
+        <div class="page active" id="page1">
+            <div style="font-size: 40px;">🎂</div>
+            <h1>Happy Birthday, Shivangi!</h1>
+            <p>I wanted to be the very first person to celebrate you. You aren't just a year older; you're a year more beautiful and amazing.</p>
+            <button class="btn" onclick="nextPage(2)">Read more... ❤️</button>
+        </div>
+
+        <div class="page" id="page2">
+            <h1>Why You're Special</h1>
+            <p>The way you smile can brighten my darkest days. Your kindness and the way you care about the little things make me the luckiest person to have you by my side.</p>
+            <button class="btn" onclick="nextPage(3)">There's more ✨</button>
+        </div>
+
+        <div class="page" id="page3">
+            <h1>My Promise</h1>
+            <p>On your special day, I promise to always be your biggest supporter, your best friend, and the one who loves you most. I'm so proud of everything you are.</p>
+            <button class="btn" onclick="nextPage(4)">One last thing...</button>
+        </div>
+
+        <div class="page" id="page4">
+            <h1>I Love You</h1>
+            <p>I just want to say that this is the second time I am doing this it took the entire 
+                yesterday but I think it will be worthit to see your reactions as I am right now on call with you and I am sure you would be
+                 happy to see it but don't worry I had a lot of free time yesterday and didn't halt any type of work for making this so don't worry , 
+                 just had a little thing to say Happy Birthday Baccha 😘😘 and one last small thing I LOVE YOU SOOOOOO SOOOOO SOOOOO MUCH ❤️❤️❤️😊</p>
+            <div style="font-size: 30px; margin-top: 15px;">💖♾️🌷</div>
+        </div>
+
+    </div>
+
+    <script>
+        // Set the Target: March 23, 2026 00:00:00
+        const targetDate = new Date("March 23, 2026 00:00:00").getTime();
+
+        const timerLoop = setInterval(() => {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                clearInterval(timerLoop);
+                document.getElementById('lock-screen').style.display = 'none';
+                document.getElementById('birthday-card').style.display = 'block';
+                startHearts(); // Start the background animation
+            } else {
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const secs = Math.floor((diff % (1000 * 60)) / 1000);
+                document.getElementById('timer').innerText = `Unlocking in ${mins}m ${secs}s`;
+            }
+        }, 1000);
+
+        function nextPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + num).classList.add('active');
+        }
+
+        function startHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.classList.add('heart');
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
